@@ -1,24 +1,15 @@
-﻿using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace Bookstore.Web.Areas.Admin
 {
-    public class AdminAreaRegistration : AreaRegistration 
+    // Helper class preserving original route configuration for later manual registration
+    public static class AdminAreaRegistration
     {
-        public override string AreaName 
-        {
-            get 
-            {
-                return "Admin";
-            }
-        }
-
-        public override void RegisterArea(AreaRegistrationContext context) 
-        {
-            context.MapRoute(
-                "Admin_default",
-                "Admin/{controller}/{action}/{id}",
-                new { action = "Index", id = UrlParameter.Optional }, namespaces: new[] { "Bookstore.Web.Areas.Admin.Controllers" }
-            );
-        }
+        public const string AreaName = "Admin";
+        public const string RouteName = "Admin_default";
+        public const string RoutePattern = "Admin/{controller}/{action}/{id}";
+        public const string DefaultAction = "Index";
+        public const string DefaultId = "{id?}";
     }
 }
